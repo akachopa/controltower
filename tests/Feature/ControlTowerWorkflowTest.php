@@ -105,6 +105,23 @@ class ControlTowerWorkflowTest extends TestCase
         $this->assertSame('Updated', $project->fresh()->description);
     }
 
+    public function test_projects_index_default_priority_sort(): void
+    {
+        $this->seed(PortfolioSeeder::class);
+        $user = User::query()->where('email', 'robbi@controltower.test')->firstOrFail();
+
+        $this->actingAs($user)
+            ->get('/projects')
+            ->assertOk()
+            ->assertInertia(fn ($page) => $page
+                ->component('Projects/Index')
+                ->has('projects.data', 14));
+
+        $this->actingAs($user)
+            ->get('/projects?sort=name&direction=asc')
+            ->assertOk();
+    }
+
     public function test_start_done_and_snooze_primary_action(): void
     {
         $user = User::factory()->create();

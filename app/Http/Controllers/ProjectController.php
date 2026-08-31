@@ -40,19 +40,19 @@ class ProjectController extends Controller
 
         $query = Project::query()
             ->with(['client', 'primaryNextAction', 'waitingItems', 'contracts', 'opportunities'])
-            ->where('owner_user_id', $request->user()->id)
+            ->where('projects.owner_user_id', $request->user()->id)
             ->when($request->filled('search'), function ($q) use ($request): void {
                 $search = $request->string('search')->toString();
                 $q->where(function ($inner) use ($search): void {
-                    $inner->where('name', 'like', '%'.$search.'%')
-                        ->orWhere('description', 'like', '%'.$search.'%');
+                    $inner->where('projects.name', 'like', '%'.$search.'%')
+                        ->orWhere('projects.description', 'like', '%'.$search.'%');
                 });
             })
-            ->when($request->filled('stage'), fn ($q) => $q->where('stage', $request->string('stage')))
-            ->when($request->filled('lane'), fn ($q) => $q->where('priority_lane', $request->string('lane')))
-            ->when($request->filled('category'), fn ($q) => $q->where('category', $request->string('category')))
-            ->when($request->filled('health'), fn ($q) => $q->where('health', $request->string('health')))
-            ->when(! $request->boolean('archived'), fn ($q) => $q->where('is_archived', false));
+            ->when($request->filled('stage'), fn ($q) => $q->where('projects.stage', $request->string('stage')))
+            ->when($request->filled('lane'), fn ($q) => $q->where('projects.priority_lane', $request->string('lane')))
+            ->when($request->filled('category'), fn ($q) => $q->where('projects.category', $request->string('category')))
+            ->when($request->filled('health'), fn ($q) => $q->where('projects.health', $request->string('health')))
+            ->when(! $request->boolean('archived'), fn ($q) => $q->where('projects.is_archived', false));
 
         $sortMap = [
             'name' => 'name',
@@ -64,11 +64,15 @@ class ProjectController extends Controller
         ];
 
         if ($sort === 'priority') {
-            $query->leftJoin('actions as primary_actions', 'projects.primary_next_action_id', '=', 'primary_actions.id')
-                ->orderBy('primary_actions.priority_score', $direction)
-                ->select('projects.*');
+            $query->orderBy(
+                ProjectAction::query()
+                    ->select('priority_score')
+                    ->whereColumn('actions.id', 'projects.primary_next_action_id')
+                    ->limit(1),
+                $direction,
+            );
         } else {
-            $query->orderBy($sortMap[$sort] ?? 'name', $direction);
+            $query->orderBy('projects.'.($sortMap[$sort] ?? 'name'), $direction);
         }
 
         $projects = $query->paginate(15)->withQueryString();

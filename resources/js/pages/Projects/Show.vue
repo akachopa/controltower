@@ -57,7 +57,8 @@ const projectForm = useForm({
     stage: props.project.stage as string,
     priority_lane: props.project.lane as string,
     priority_override: props.project.priority_override as number | null,
-    priority_override_reason: props.project.priority_override_reason as string | null,
+    priority_override_reason:
+        (props.project.priority_override_reason as string | null) ?? '',
 });
 
 function start(): void {
@@ -149,7 +150,10 @@ function saveProject(): void {
                 Primary Next Action
             </p>
             <h2 class="mt-1 text-xl font-semibold">
-                {{ project.primary_next_action?.title ?? 'Belum ada next action' }}
+                {{
+                    project.primary_next_action?.title ??
+                    'Belum ada next action'
+                }}
             </h2>
             <ul
                 v-if="project.primary_next_action?.why_now?.length"

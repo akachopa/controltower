@@ -54,7 +54,9 @@ function activate(id: string, canActivate: boolean): void {
 
         <form
             class="grid max-w-xl gap-2 rounded-xl border p-4"
-            @submit.prevent="form.post('/ideas', { onSuccess: () => form.reset() })"
+            @submit.prevent="
+                form.post('/ideas', { onSuccess: () => form.reset() })
+            "
         >
             <Label>Judul</Label>
             <Input v-model="form.title" required />

@@ -7,7 +7,7 @@ import LaneBadge from '@/components/LaneBadge.vue';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { formatDate, formatMoney } from '@/lib/format';
-import type { Option } from '@/types/controltower';
+import type { Option, ProjectListItem } from '@/types/controltower';
 
 defineOptions({
     layout: {
@@ -17,7 +17,7 @@ defineOptions({
 
 const props = defineProps<{
     projects: {
-        data: Array<Record<string, unknown>>;
+        data: ProjectListItem[];
         meta: {
             current_page: number;
             last_page: number;
@@ -149,9 +149,7 @@ const rows = computed(() => props.projects.data);
                         class="border-t"
                     >
                         <td class="px-3 py-2">
-                            {{
-                                (projects.meta.from ?? 1) + index
-                            }}
+                            {{ (projects.meta.from ?? 1) + index }}
                         </td>
                         <td class="px-3 py-2 font-medium">
                             {{ project.name }}
@@ -165,35 +163,23 @@ const rows = computed(() => props.projects.data);
                             <HealthBadge :health="String(project.health)" />
                         </td>
                         <td class="max-w-56 px-3 py-2">
-                            {{
-                                (project.primary_next_action as { title?: string } | null)
-                                    ?.title ?? '—'
-                            }}
+                            {{ project.primary_next_action?.title ?? '—' }}
                         </td>
                         <td class="px-3 py-2">
-                            {{
-                                formatMoney(
-                                    project.tracked_net_monthly as number | null,
-                                )
-                            }}
+                            {{ formatMoney(project.tracked_net_monthly) }}
                         </td>
                         <td class="px-3 py-2">
-                            {{
-                                formatMoney(
-                                    project.potential_mrr as number | null,
-                                )
-                            }}
+                            {{ formatMoney(project.potential_mrr) }}
                         </td>
                         <td class="px-3 py-2">
-                            {{
-                                (project.waiting as { waiting_for_name?: string } | null)
-                                    ?.waiting_for_name ?? '—'
-                            }}
+                            {{ project.waiting?.waiting_for_name ?? '—' }}
                         </td>
                         <td class="px-3 py-2">
-                            {{ formatDate(project.last_activity_at as string) }}
+                            {{ formatDate(project.last_activity_at) }}
                         </td>
-                        <td class="px-3 py-2">{{ project.priority_score ?? '—' }}</td>
+                        <td class="px-3 py-2">
+                            {{ project.priority_score ?? '—' }}
+                        </td>
                         <td class="px-3 py-2">
                             <Button size="sm" variant="outline" as-child>
                                 <Link :href="`/projects/${project.id}`">
@@ -220,8 +206,8 @@ const rows = computed(() => props.projects.data);
                 <h3 class="mt-2 font-semibold">{{ project.name }}</h3>
                 <p class="text-muted-foreground mt-1 text-sm">
                     {{
-                        (project.primary_next_action as { title?: string } | null)
-                            ?.title ?? 'Tidak ada next action'
+                        project.primary_next_action?.title ??
+                        'Tidak ada next action'
                     }}
                 </p>
             </Link>

@@ -45,14 +45,19 @@ function snooze(): void {
         </div>
         <div>
             <p class="text-muted-foreground text-xs">{{ card.project_name }}</p>
-            <h3 class="text-base font-semibold leading-snug">
+            <h3 class="text-base leading-snug font-semibold">
                 {{ card.title }}
             </h3>
         </div>
-        <ul v-if="card.why_now.length" class="text-muted-foreground list-disc space-y-1 pl-4 text-sm">
+        <ul
+            v-if="card.why_now.length"
+            class="text-muted-foreground list-disc space-y-1 pl-4 text-sm"
+        >
             <li v-for="reason in card.why_now" :key="reason">{{ reason }}</li>
         </ul>
-        <div class="text-muted-foreground flex flex-wrap gap-x-4 gap-y-1 text-xs">
+        <div
+            class="text-muted-foreground flex flex-wrap gap-x-4 gap-y-1 text-xs"
+        >
             <span v-if="card.revenue_context">{{ card.revenue_context }}</span>
             <span>Due {{ formatDate(card.due_at, timezone) }}</span>
             <span>{{ card.effort_label }}</span>

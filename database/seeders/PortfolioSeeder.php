@@ -73,13 +73,17 @@ class PortfolioSeeder extends Seeder
                 'due_at' => now()->addDays(5),
             ],
         ]);
-        Receivable::query()->create([
-            'project_id' => $baznas->id,
-            'client_id' => $clients['baznas']->id,
-            'description' => 'Potensi pembayaran sisa pengerjaan',
-            'amount' => null,
-            'status' => ReceivableStatus::Expected,
-        ]);
+        Receivable::query()->updateOrCreate(
+            [
+                'project_id' => $baznas->id,
+                'description' => 'Potensi pembayaran sisa pengerjaan',
+            ],
+            [
+                'client_id' => $clients['baznas']->id,
+                'amount' => null,
+                'status' => ReceivableStatus::Expected,
+            ],
+        );
 
         $mbg = $this->project($user, [
             'name' => 'Aplikasi MBG',
@@ -189,15 +193,19 @@ class PortfolioSeeder extends Seeder
                 'due_at' => now()->addDays(3),
             ],
         ]);
-        RevenueOpportunity::query()->create([
-            'project_id' => $nakhoda->id,
-            'type' => OpportunityType::Project,
-            'potential_one_off' => null,
-            'potential_mrr' => null,
-            'probability' => 40,
-            'stage' => OpportunityStage::Proposal,
-            'notes' => 'Potential MRR tidak diasumsikan.',
-        ]);
+        RevenueOpportunity::query()->updateOrCreate(
+            [
+                'project_id' => $nakhoda->id,
+                'type' => OpportunityType::Project,
+            ],
+            [
+                'potential_one_off' => null,
+                'potential_mrr' => null,
+                'probability' => 40,
+                'stage' => OpportunityStage::Proposal,
+                'notes' => 'Potential MRR tidak diasumsikan.',
+            ],
+        );
         $this->waiting($nakhoda, 'Review client Nakhoda', WaitingType::Client, now()->subDays(4), now()->addDay());
 
         $asn = $this->project($user, [
@@ -214,14 +222,18 @@ class PortfolioSeeder extends Seeder
                 'due_at' => now()->subDay(),
             ],
         ]);
-        Receivable::query()->create([
-            'project_id' => $asn->id,
-            'client_id' => $clients['asn']->id,
-            'description' => 'Expected payment final delivery',
-            'amount' => null,
-            'status' => ReceivableStatus::Expected,
-            'next_followup_at' => now(),
-        ]);
+        Receivable::query()->updateOrCreate(
+            [
+                'project_id' => $asn->id,
+                'description' => 'Expected payment final delivery',
+            ],
+            [
+                'client_id' => $clients['asn']->id,
+                'amount' => null,
+                'status' => ReceivableStatus::Expected,
+                'next_followup_at' => now(),
+            ],
+        );
         $this->waiting($asn, 'Payment ASN Cemerlang', WaitingType::Payment, now()->subDays(2), now());
 
         $this->project($user, [

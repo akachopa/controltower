@@ -24,7 +24,9 @@ const moreOpen = ref(false);
 const addOpen = ref(false);
 
 const page = usePage();
-const wipWarning = computed(() => page.props.flash?.wip_warning as string | undefined);
+const wipWarning = computed(
+    () => page.props.flash?.wip_warning as string | undefined,
+);
 
 const items = [
     { title: 'Today', href: '/today', icon: Sun },

@@ -25,7 +25,10 @@ const timezone = usePage().props.auth.user?.timezone ?? 'Asia/Jakarta';
 <template>
     <Head title="Activity" />
     <div class="flex flex-1 flex-col gap-4 p-4">
-        <Heading title="Activity" description="Jejak kerja dari sistem dan input manual." />
+        <Heading
+            title="Activity"
+            description="Jejak kerja dari sistem dan input manual."
+        />
         <ol class="space-y-3">
             <li
                 v-for="item in activities.data"

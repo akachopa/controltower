@@ -36,19 +36,25 @@ const paymentForms = useForm({
 });
 
 function addReceivable(): void {
-    receivableForm.transform((data) => ({
-        ...data,
-        amount: data.amount === '' ? null : Number(data.amount),
-    })).post('/receivables', { onSuccess: () => receivableForm.reset('description', 'amount') });
+    receivableForm
+        .transform((data) => ({
+            ...data,
+            amount: data.amount === '' ? null : Number(data.amount),
+        }))
+        .post('/receivables', {
+            onSuccess: () => receivableForm.reset('description', 'amount'),
+        });
 }
 
 function pay(id: string): void {
-    paymentForms.transform((data) => ({
-        ...data,
-        amount: Number(data.amount),
-    })).post(`/receivables/${id}/payments`, {
-        onSuccess: () => paymentForms.reset('amount', 'reference'),
-    });
+    paymentForms
+        .transform((data) => ({
+            ...data,
+            amount: Number(data.amount),
+        }))
+        .post(`/receivables/${id}/payments`, {
+            onSuccess: () => paymentForms.reset('amount', 'reference'),
+        });
 }
 </script>
 
@@ -137,8 +143,7 @@ function pay(id: string): void {
                             <td class="px-3 py-2">{{ item.probability }}%</td>
                             <td class="px-3 py-2">
                                 {{
-                                    item.weighted_potential_mrr_formatted ??
-                                    '—'
+                                    item.weighted_potential_mrr_formatted ?? '—'
                                 }}
                             </td>
                             <td class="px-3 py-2">{{ item.stage }}</td>

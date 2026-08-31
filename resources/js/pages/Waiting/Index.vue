@@ -109,15 +109,14 @@ const form = useForm({
                 <p class="text-sm">Menunggu {{ item.waiting_for_name }}</p>
                 <p class="text-muted-foreground text-xs">
                     Sejak {{ formatDate(item.waiting_since) }} · follow-up
-                    {{ formatDate(item.next_followup_at) }} · {{ item.age_days }}
+                    {{ formatDate(item.next_followup_at) }} ·
+                    {{ item.age_days }}
                     hari
                 </p>
                 <div class="mt-3 flex flex-wrap gap-2">
                     <Button
                         size="sm"
-                        @click="
-                            router.post(`/waiting/${item.id}/contacted`)
-                        "
+                        @click="router.post(`/waiting/${item.id}/contacted`)"
                     >
                         Mark Contacted
                     </Button>

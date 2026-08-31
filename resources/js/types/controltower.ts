@@ -3,6 +3,21 @@ export type Option = {
     label: string;
 };
 
+export type ProjectListItem = {
+    id: string;
+    name: string;
+    category_label: string;
+    stage_label: string;
+    lane: string;
+    health: string;
+    primary_next_action: { title: string } | null;
+    tracked_net_monthly: number | null;
+    potential_mrr: number | null;
+    waiting: { waiting_for_name: string } | null;
+    last_activity_at: string | null;
+    priority_score: number | null;
+};
+
 export type PriorityCard = {
     project_id: string;
     project_name: string;

@@ -9,7 +9,10 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
-import type { Kpis, PriorityCard as PriorityCardType } from '@/types/controltower';
+import type {
+    Kpis,
+    PriorityCard as PriorityCardType,
+} from '@/types/controltower';
 
 defineOptions({
     layout: {
@@ -71,7 +74,10 @@ function createProject(): void {
                 title="Today"
                 description="Maksimal 5 prioritas. Kerjakan satu, baru pindah."
             />
-            <Button class="hidden md:inline-flex" @click="showCreate = !showCreate">
+            <Button
+                class="hidden md:inline-flex"
+                @click="showCreate = !showCreate"
+            >
                 Tambah project
             </Button>
         </div>
@@ -109,8 +115,14 @@ function createProject(): void {
             <Label>Catatan</Label>
             <Textarea v-model="form.description" />
             <div class="flex gap-2">
-                <Button type="submit" :disabled="form.processing">Simpan</Button>
-                <Button type="button" variant="ghost" @click="showCreate = false">
+                <Button type="submit" :disabled="form.processing"
+                    >Simpan</Button
+                >
+                <Button
+                    type="button"
+                    variant="ghost"
+                    @click="showCreate = false"
+                >
                     Batal
                 </Button>
             </div>
